@@ -1,19 +1,20 @@
 # Производственные файлы
 
-Здесь только последняя версия. Прежние Gerber (v3–v12) — в истории git: `git log -- hardware/fab`.
+Здесь только последняя версия. Прежние Gerber (v3–v14) — в истории git: `git log -- hardware/fab`.
 
 | Файл | Что | Откуда |
 |---|---|---|
-| `Gerber_PCB1_v14_2026-11-28.zip` | **для заказа** (см. `hardware/pcb_versions/README.md`, v14; рабочая PCB1, v13 — копия `PCB1_v13_2026-11-28`). v13 + площадка TP_BOOT (PB22) для входа в загрузчик | EasyEDA Pro, PCB1 → Gerber, 28.11.2026 |
-| `UlpanIR_BOM_jlcpcb.csv` | список деталей для сборки JLCPCB: 19 строк, 32 детали, у всех код LCSC | EasyEDA Pro, PCB1 → BOM, 27.11.2026 (v11), переведён в UTF-8 CSV формата JLCPCB; выгрузка v14 (28.11.2026) совпала построчно |
-| `UlpanIR_CPL_jlcpcb.csv` | координаты и повороты тех же 32 деталей, верхняя сторона | EasyEDA Pro, PCB1 → Pick and Place, 28.11.2026 (v14); от v11 отличается только обозначениями кнопок (SW1 ↔ SW2, v13) |
+| `Gerber_PCB1_v15_2026-11-29.zip` | **для заказа** (см. `hardware/pcb_versions/README.md`, v15; рабочая PCB1, v14 — копия `PCB1_v14_2026-11-28`). Контур платы брелка 33,75 × 22,5 мм, **толщина 0,6 мм** | EasyEDA Pro, PCB1 → Gerber, 29.11.2026 |
+| `UlpanIR_BOM_jlcpcb.csv` | список деталей для сборки JLCPCB: 19 строк, 32 детали, у всех код LCSC | EasyEDA Pro, PCB1 → BOM, 27.11.2026 (v11), переведён в UTF-8 CSV формата JLCPCB; выгрузка v15 (29.11.2026) совпала построчно |
+| `UlpanIR_CPL_jlcpcb.csv` | координаты и повороты тех же 32 деталей, верхняя сторона | EasyEDA Pro, PCB1 → Pick and Place, 29.11.2026 (v15). Начало координат EasyEDA — не центр платы: центр в (−1,62; 0,45) мм |
 
 В BOM и CPL нет непаяемых позиций: C10, C11, C12, JP1, гребёнка J1.
 
-**Сборка JLCPCB при толщине 1,2 мм:** дешёвая сборка Economic — не больше 30 плат (калькулятор, 26.11.2026);
-больше — только Standard, с технологическими полями.
+**Толщина при заказе — 0,6 мм** (в Gerber её нет, задаётся в заказе). Сборка 0,6 мм у JLCPCB — только Standard PCBA:
+Economic принимает 0,8–1,6 мм (jlcpcb.com/capabilities/pcb-assembly-capabilities, 28.11.2026). Расчёт ниже — для 1,2 мм
+и Economic, под 0,6 мм не пересчитан.
 
-Исходники: проект EasyEDA — `hardware/easyeda/UlpanIR.epro2` (28.11.2026, v14: схема, PCB1 и копии прежних разводок),
+Исходники: проект EasyEDA — `hardware/easyeda/UlpanIR.epro2` (29.11.2026, v15: схема, PCB1 и копии прежних разводок),
 схема в PDF/SVG/PNG и список соединений — `hardware/schematic/UlpanIR_schematic_easyeda.*`,
 `hardware/schematic/UlpanIR_netlist.enet`.
 
