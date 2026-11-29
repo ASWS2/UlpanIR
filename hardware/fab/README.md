@@ -4,9 +4,10 @@
 
 | Файл | Что | Откуда |
 |---|---|---|
-| `Gerber_PCB1_v15_2026-11-29.zip` | **для заказа** (см. `hardware/pcb_versions/README.md`, v15; рабочая PCB1, v14 — копия `PCB1_v14_2026-11-28`). Контур платы брелка 33,75 × 22,5 мм, **толщина 0,6 мм** | EasyEDA Pro, PCB1 → Gerber, 29.11.2026 |
+| `Gerber_PCB1_v16_2026-11-29.zip` | **для заказа** (v16: v15 и пазы контактов батарейки по донору, `hardware/pcb_versions/README.md`), толщина 0,6 мм | EasyEDA Pro, PCB1 → Gerber, 29.11.2026 |
+| `Gerber_PCB1_v15_2026-11-29.zip` | **не заказывать** — v15, пазы батарейки не на местах донора (`hardware/pcb_versions/README.md`, v15; рабочая PCB1, v14 — копия `PCB1_v14_2026-11-28`). Контур платы брелка 33,75 × 22,5 мм, **толщина 0,6 мм** | EasyEDA Pro, PCB1 → Gerber, 29.11.2026 |
 | `UlpanIR_BOM_jlcpcb.csv` | список деталей для сборки JLCPCB: 19 строк, 32 детали, у всех код LCSC | EasyEDA Pro, PCB1 → BOM, 27.11.2026 (v11), переведён в UTF-8 CSV формата JLCPCB; выгрузка v15 (29.11.2026) совпала построчно |
-| `UlpanIR_CPL_jlcpcb.csv` | координаты и повороты тех же 32 деталей, верхняя сторона | EasyEDA Pro, PCB1 → Pick and Place, 29.11.2026 (v15). Начало координат EasyEDA — не центр платы: центр в (−1,62; 0,45) мм |
+| `UlpanIR_CPL_jlcpcb.csv` | координаты и повороты тех же 32 деталей, верхняя сторона | EasyEDA Pro, PCB1 → Pick and Place, 29.11.2026 (v15); выгрузка v16 совпала — сдвинуты только свободные площадки BAT±. Начало координат EasyEDA — не центр платы: центр в (−1,62; 0,45) мм |
 
 В BOM и CPL нет непаяемых позиций: C10, C11, C12, JP1, гребёнка J1.
 
@@ -14,7 +15,7 @@
 Economic принимает 0,8–1,6 мм (jlcpcb.com/capabilities/pcb-assembly-capabilities, 28.11.2026). Расчёт ниже — для 1,2 мм
 и Economic, под 0,6 мм не пересчитан.
 
-Исходники: проект EasyEDA — `hardware/easyeda/UlpanIR.epro2` (29.11.2026, v15: схема, PCB1 и копии прежних разводок),
+Исходники: проект EasyEDA — `hardware/easyeda/UlpanIR.epro2` (29.11.2026, v16: схема, PCB1 и копии прежних разводок),
 схема в PDF/SVG/PNG и список соединений — `hardware/schematic/UlpanIR_schematic_easyeda.*`,
 `hardware/schematic/UlpanIR_netlist.enet`.
 
